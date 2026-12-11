@@ -20,6 +20,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ profileImage, onUpdateProfileImage }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const displayedProfileImage = profileImage ?? `${import.meta.env.BASE_URL}images/profile.jpeg`;
 
   const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -138,9 +139,9 @@ export const Hero: React.FC<HeroProps> = ({ profileImage, onUpdateProfileImage }
               {/* Circular Frame */}
               <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full p-1.5 bg-gradient-to-tr from-[#22D3EE] via-[#367BFF] to-[#8B5CF6]">
                 <div className="w-full h-full rounded-full overflow-hidden bg-[#18284D] flex flex-col items-center justify-center relative">
-                  {profileImage ? (
+                  {displayedProfileImage ? (
                     <img
-                      src={profileImage}
+                      src={displayedProfileImage}
                       alt="Gowri GR Portrait"
                       className="w-full h-full object-cover"
                     />

@@ -42,8 +42,7 @@ export interface CertificateItem {
   issuer: string;
   date: string;
   scoreOrBadge?: string;
-  imageDataUrl?: string; // Stored persistently when uploaded
-  isCustom?: boolean;
+  filePath: string;
 }
 
 export interface InternshipItem {
