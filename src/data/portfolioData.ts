@@ -6,8 +6,6 @@ import {
   InternshipItem,
 } from '../types/portfolio';
 
-export const RESUME_URL = 'https://gowrigr27.github.io/gowri-portfolio/Gowri_GR_Resume.pdf';
-
 export const PERSONAL_INFO = {
   fullName: 'Gowri GR',
   // User requested primary professional title + accurate degree subtitle

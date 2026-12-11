@@ -81,3 +81,16 @@ export function compressImageFile(file: File, maxDimension = 1600, quality = 0.8
     reader.readAsDataURL(file);
   });
 }
+
+/**
+ * Downloads /public/Gowri_GR_Resume.pdf. Uses BASE_URL so it works when the site
+ * is hosted under a subpath (e.g. GitHub Pages).
+ */
+export function triggerResumeDownload(): void {
+  const link = document.createElement('a');
+  link.href = `${import.meta.env.BASE_URL}Gowri_GR_Resume.pdf`;
+  link.download = 'Gowri_GR_Resume.pdf';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
