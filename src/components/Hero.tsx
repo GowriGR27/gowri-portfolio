@@ -11,7 +11,7 @@ import {
   Linkedin,
   Mail,
 } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { PERSONAL_INFO, RESUME_URL } from '../data/portfolioData';
 import { compressImageFile } from '../utils/storage';
 
 interface HeroProps {
@@ -37,9 +37,6 @@ export const Hero: React.FC<HeroProps> = ({
     // Allow selecting the same image again
     e.target.value = '';
   };
-
-  // Resume is served directly from the public folder
-  const resumeUrl = `${import.meta.env.BASE_URL}${PERSONAL_INFO.resumeFileName}`;
 
   return (
     <section
@@ -110,7 +107,7 @@ export const Hero: React.FC<HeroProps> = ({
 
               {/* Direct GitHub Pages Resume Download */}
               <a
-                href={resumeUrl}
+                href={RESUME_URL}
                 download={PERSONAL_INFO.resumeFileName}
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/20 backdrop-blur-sm transition-all"
               >

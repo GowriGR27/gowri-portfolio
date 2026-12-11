@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Cpu, Download } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
-import { triggerResumeDownload } from '../utils/storage';
+import { PERSONAL_INFO, RESUME_URL } from '../data/portfolioData';
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
@@ -59,13 +58,14 @@ export const Navbar: React.FC = () => {
               {link.label}
             </a>
           ))}
-          <button
-            onClick={triggerResumeDownload}
+          <a
+            href={RESUME_URL}
+            download={PERSONAL_INFO.resumeFileName}
             className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg bg-gradient-to-r from-[#367BFF] to-[#8B5CF6] text-white hover:opacity-95 shadow-md shadow-[#367BFF]/25 transition-all"
           >
             <Download className="w-4 h-4" />
             Resume
-          </button>
+          </a>
         </nav>
 
         {/* Mobile Toggle */}
@@ -91,16 +91,15 @@ export const Navbar: React.FC = () => {
               {link.label}
             </a>
           ))}
-          <button
-            onClick={() => {
-              setMobileOpen(false);
-              triggerResumeDownload();
-            }}
+          <a
+            href={RESUME_URL}
+            download={PERSONAL_INFO.resumeFileName}
+            onClick={() => setMobileOpen(false)}
             className="w-full mt-2 inline-flex items-center justify-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#367BFF] to-[#8B5CF6] text-white"
           >
             <Download className="w-4 h-4" />
             Download Resume
-          </button>
+          </a>
         </div>
       )}
     </header>

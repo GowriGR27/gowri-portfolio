@@ -81,16 +81,3 @@ export function compressImageFile(file: File, maxDimension = 1600, quality = 0.8
     reader.readAsDataURL(file);
   });
 }
-
-/**
- * Generates and downloads a clean printable HTML/Text resume fallback if /public/Gowri_GR_Resume.pdf
- * hasn't been added yet, ensuring the Download Resume button never fails.
- */
-export function triggerResumeDownload(): void {
-  const link = document.createElement('a');
-  link.href = '/Gowri_GR_Resume.pdf';
-  link.download = 'Gowri_GR_Resume.pdf';
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-}
